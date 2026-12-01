@@ -56,3 +56,10 @@ Its shear family (96 exact variants, 93 new to the campaign
 bank) yields 150 new 22-term wrong=1 states and 2,400 derived
 free-4 repair cases, staged for a solver run that is queued,
 not yet run.
+
+**Status update (v1.5.0).** That run has since been made:
+627 of the 2,400 cases are decided, all UNSAT (instances
+W58-S22-0000…0039, the last partial at 3/16), and 1,773
+are not yet attempted. The gg611 free-4 front is partial,
+not closed. The paragraph above stands as its dated
+record.

@@ -57,3 +57,9 @@ and the leg-permuting S3. Mixed conjugation × leg-permutation
 actions beyond that S3 are not covered, and unnamed solvable
 subgroups of GL(3,3) were not separately censused (the
 SL(2,3) and GL(2,3) images factor through the A4 and S4 rows).
+
+**Status update (v1.5.0).** The translation (P1) system
+described above as "being built" has been built and
+decided: all 68 partitions are UNSAT over F3 — see
+claims.md Item 41 and `data/p1-family-closure.md`. The
+census text above stands as its dated record.

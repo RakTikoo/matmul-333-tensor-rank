@@ -941,6 +941,264 @@ baselines (the honest same-machine figure is 25.1×); any
 implication that GPU throughput bears on the exact searches'
 decidability.
 
+## Item 35 — the S3 free-5 instance over ℚ is decided: 780/780 representatives UNSAT
+
+**Claim.** ""The S3 free-5 instance is decided. Its seed is Laderman's rank-23 scheme with term 2 dropped: a 22-term state over ℚ, wrong at exactly one entry, (8,8,8). The instance frees the five terms {2, 3, 4, 8, 9}, freezes the rest, and lets the freed terms' entries range over {−3, …, 3} over ℚ; a solution would be a rank-22 scheme over ℚ agreeing with the seed outside the freed terms. The instance's symmetry splits the search into 780 orbit representatives covering 63,915 exact cases. Decided with the campaign's CNF encoder (bit-blasted bounded-integer arithmetic; the encoder's planted controls pass in the same run, and any SAT would be extracted and re-judged exactly), all 780 representatives are UNSAT — hence all 63,915 cases are UNSAT, with 0 SAT. No rank-22 completion of this seed with this free set and this coefficient set exists over ℚ. Provenance, stated plainly: the deciding session wrote no cumulative outcomes artefact; the tally is its printed summary together with its complete per-orbit batch enumeration (39 batches covering all 780 positions, every per-orbit line UNSAT), corroborated by the harvested bundle's final-batch artefacts. The closure is scoped to this seed, this free set, and this coefficient set.""
+
+**Evidence.** Session wall 2,890.4 s; total solver
+time 1,187.6 s; slowest representative 3.0 s; planted
+control gates B/C returned SAT in-run, gate A
+reproduced. The free-5 CNF systems measure 393,886
+variables / 1,348,894 clauses. The same instance had
+decided 0/780 under the integer (SMT) encoding in an
+8-hour session. Full record in
+`data/s3-free5-closure.md`.
+
+**Scope.** The Laderman-minus-term-2 seed, free set
+{2, 3, 4, 8, 9}, coefficients {−3, …, 3}, over ℚ.
+Other free sets on this seed and other seeds are
+separate fronts.
+
+**Would overclaim:** "rank 22 is impossible near
+Laderman" (the closure covers one seed, one free set,
+one coefficient set); quoting 63,915 without the
+780-representative split or the log-derived provenance
+note.
+
+## Item 36 — the denominator hunt is decided: the halves bridge is closed over ℚ
+
+**Claim.** ""The denominator hunt is decided, and the halves bridge is closed. The instance is the same 22-term wrong=1 seed as Item 35 (Laderman's scheme with term 2 dropped; wrong only at (8,8,8); the seed has exactly 22 columns and no zero term, so a solution of the instance would be a rank-22 decomposition over ℚ). It frees the four terms {2, 3, 4, 9} and lets their entries range over {0, ±1, ±1/2} — halves allowed. The covering split gives 213 cases. All 213 are decided UNSAT: 57 by the earlier SMT sessions, 6 by a CNF sample, and the remaining 150 by a dedicated CNF session whose verdicts are artefact-recorded line by line (0 SAT, 0 no-conclusion). No completion of this seed with this free set and coefficients in {0, ±1, ±1/2} exists over ℚ. Within this campaign, this is the first fully decided exclusion over ℚ whose coefficient set is not restricted to integers. Thirds and deeper denominators at this seed, and halves at other free sets or seeds, remain open.""
+
+**Evidence.** The CNF route (277,969 variables /
+950,469 clauses) is the Item 35 architecture adapted
+to the halves; its gates — a known-UNSAT case
+reproduced, a planted control returning SAT and
+verifying exactly at rank 23 — passed in local
+validation and in-session before the main queue. The
+final session's artefact carries exactly the 150
+expected verdict lines, all UNSAT. Full record in
+`data/halves-bridge-closure.md`.
+
+**Scope.** This seed, free set {2, 3, 4, 9},
+coefficients {0, ±1, ±1/2}, over ℚ. The "first" in the
+claim is scoped to this campaign's own record.
+
+**Would overclaim:** "halves never suffice for rank 22"
+(the closure is one seed and one free set); "the
+denominator ladder is closed" (only its first rung, at
+this scope, is decided); dropping the artefact
+provenance of the final 150.
+
+## Item 37 — the T1 sign-desert test is complete at Laderman scope
+
+**Claim.** ""The T1 sign-desert test is complete at all its Laderman scopes. The test takes Laderman's rank-23 scheme over ℚ, forces one of its five positive unit terms to be negative, and asks whether re-choosing a freed set of terms can repair the scheme — a success would be a rank-23 scheme over ℚ containing a negative unit term. Round 1 (coefficients {0, ±1}): 15/15 instances UNSAT. Round 2 (coefficients {0, ±1, ±2}): 7/7 instances UNSAT. The widest instance, i3 (free set {3, 4, 5, 6, 7}, coefficients {−3, …, 3}): 64,045/64,045 cases UNSAT, 0 SAT, artefact-recorded. No rank-23 scheme over ℚ in any of these instances contains a negative unit term: at Laderman scope, the one-signedness of Item 24's census is structural for these repair shapes, not an artefact of the search that found the states. The same test in the atypical region — states reached from zero-unit-term parents — has not been run; it is a separate front.""
+
+**Evidence.** Round 3 ran in two fleet sessions
+(34,100 cases, then the remaining 29,945; case numbers
+unique and covering the full range 0–64,044, all
+UNSAT). Rounds 1–2 are recorded per instance in the
+campaign's outcomes files; an interrupted batch's
+three affected instances were re-run from the disk
+record and every verdict comes from a complete
+instance line. Full record in `data/sign-desert-t1.md`.
+
+**Scope.** Laderman's scheme, the forced-negative
+unit-term repair shapes and coefficient sets named,
+over ℚ. The atypical region is explicitly not covered.
+
+**Would overclaim:** "no rank-23 scheme over ℚ has a
+negative unit term" (the claim covers these repair
+instances at Laderman scope); "one-signedness is a
+theorem"; omitting the untested atypical region.
+
+## Item 38 — a capacity table over F3: every point and line has cap ≤ 7, no exact values
+
+**Claim.** ""A capacity table for ⟨3,3,3⟩ over F3, at points and lines. For a subspace S of the first-factor space, let cap(S) = 22 − R(T_S), where T_S is the quotient tensor: in any rank-22 decomposition over F3, at most cap(S) terms can have their first factor in S. We certified, for every point of the first-factor space (9,841 points, 3 symmetry orbits) and every line (8,069,620 lines, 14 orbits, each certified a single orbit), the one-sided bound cap(S) ≤ 7. No capacity in the table is exact: the upper-bound side is vacuous everywhere (no banked scheme puts two first factors in any tested space), so every exact value remains open in [0, 7] — the exclusions below need only the certified direction. The bounds rest on an explicit ⟨2,3,3⟩ subtensor inside each quotient together with Wang's R_F3(⟨2,3,3⟩) = 15 (2026; a literature leaf, labelled as such wherever the table is used); on in-house bounds alone the point bound weakens to ≤ 10. Used as a test, the table excludes 43 of the 68 P1 partitions at rank 22 over F3 by forced-count violations — all 43 among the partitions the CNF search had already decided (Item 41), so the table is an independent, proof-level confirmation of those exclusions, not new territory; against the S4 family it excludes 0 of 76, as it must not produce false exclusions. The table does not decide the partitions that were then open: the tail partitions force at most 4 first factors into every tested space, and point/line capacities are structurally blind to them.""
+
+**Evidence.** All seven controls PASS, including
+exact reproduction of the Item 32 substitution
+certificate and both banked schemes assembling T
+exactly over F3; duality verified 8/8. P1 violations
+by space: CC 17, RC 17, D+ 15, D− 15, J 5 (partitions
+can violate several); 15 of the 43 exclusions survive
+on in-house bounds alone. One disclosed control
+failure was in the test's partner actions, not the
+instrument; the corrected test passes. Full record
+and the raw table in `data/f3-capacity-table.md` and
+`data/capacity_data.json`.
+
+**Scope.** First-factor capacities over F3, points
+and lines (the four P1 planes are a labelled
+extension). Every bound is one-sided; the literature
+leaf (Wang's 15) is load-bearing where stated.
+
+**Would overclaim:** "the capacities are 7" (they are
+certified ≤ 7 with exact values open); presenting the
+43 exclusions as new territory; using the table
+against the tail partitions it is blind to; dropping
+the Wang leaf's credit.
+
+## Item 39 — presentations of the P1 systems: the monomial set is fixed; difference bases cut it 54%
+
+**Claim.** ""What a presentation can and cannot change, measured on the P1 systems over F3. (i) The set of distinct monomials of an equivariant system is fixed by its species multiset and box bases: it is invariant over all choices of equation basis (pivot sets and information sets — confirmed three ways on partition 32, an identical 846 monomials) and over transversal choices, and the standard presentation saturates the species bound on every partition measured (1,008 / 846 / 1,494 / 1,548 / 1,548 distinct monomials). Refining the character boxes is void in characteristic 3. (ii) A change of basis inside the boxes — to difference (nilpotent-adapted) bases — does cut the distinct count, by 54% on the tail partitions (p53: 1,494 → 684; p54/p55: 1,548 → 711), through the characteristic-3 norm collapse; the per-slot counts match the hand-derived coupling prediction exactly, and the equivalence of the presentations is validated (identical fixed loci; the transport identity byte-exact on p32 and p53; the plant check passes under the new bases). (iii) But the standard CNF builder prices monomial occurrences as well as distinct monomials, and the difference bases raise occurrences on p53 from 1,782 to 3,852 — so under that builder the smaller presentation encodes larger: 10,778 variables / 82,396 clauses against 9,878 / 60,526. The difference presentation pays only under an encoder whose cost tracks distinct monomials; Item 40 is that encoder. These are presentation counts — no satisfiability content is claimed here.""
+
+**Evidence.** Standard counts reproduced exactly
+before any comparison (p0 7,886/51,028/1,008;
+p32 7,610/49,178/846; p53 9,878/60,526/1,494;
+p54/p55 9,935/61,018/1,548 — variables / clauses /
+distinct monomials). Difference-basis slot counts:
+generic slot 324, size-3 slot 54, singleton 9, matching
+the coupling-matrix prediction; random GL box bases
+leave the distinct count unchanged and explode the
+CNF past 1.1M clauses. Full record in
+`data/presentations.md`.
+
+**Scope.** The P1 equivariant systems over F3 and
+their presentations. Counts only; nothing here
+decides any partition.
+
+**Would overclaim:** "a 54% smaller encoding" without
+the occurrence catch (under the standard builder it
+is 36% *larger*); "the monomial count can be reduced
+by choosing better equations" (it is invariant over
+equation bases); any SAT/UNSAT implication.
+
+## Item 40 — the sharing encoder: cost tracks distinct monomials; the GF(9) instance encoded, still open
+
+**Claim.** ""A CNF encoder whose cost tracks distinct monomials. The encoder sums all equations of an equivariant system through one shared addition DAG — greedy multi-level common-subexpression extraction over the signed monomials, negation free — instead of expanding each equation separately, so a monomial pair that occurs in many equations is paid for once. On the P1 difference presentation (Item 39) the pair frequencies are orbit-structured (14,094 pairs occur exactly 3 times, 2,079 exactly 9 times), and extraction takes partition 53 from 3,771 chain adders to 873 via 630 shared nodes: the emitted CNF is 5,612 variables / 32,752 clauses, against 9,878 / 60,526 for the standard encoder and 10,778 / 82,396 for the difference presentation under the standard builder. Validation, all passed: the DAG evaluates identically to direct polynomial evaluation at all 81 pivots on 200 seeded assignments, for each of four partitions; the planted-scheme check satisfies every clause (0 unsatisfied); fully-free planted solves return SAT with independently assembled witnesses matching; and two partitions of known verdict are re-decided in agreement (p32 UNSAT in 1.9 s against the standard encoder's 115.9 s; p3 UNSAT in 2.8 s against 490 s). The same construction encodes the campaign's cyclic GF(9) instance — 6 Φ-orbits and 4 fixed terms, 396 digit unknowns — at 273,084 variables / 1,596,826 clauses, against 748,260 / 4,604,458 for the naive per-occurrence expansion; its field-arithmetic and planted-control gates pass on the strongest controls that instance admits. The GF(9) instance itself remains open: no verdict is claimed for it in this release, and a solver attack on it is in flight. We describe the encoder as a method we built and validated; we claim no priority for it.""
+
+**Evidence.** DAG statistics: p53 630 shared nodes /
+873 adders (from 3,771); GF(9) 38,664 shared nodes
+from 39,048 distinct monomials / 125,064 occurrences
+(multiplicity 3.20). GF(9) gates: field tables agree
+on all 81×81 pairs and all 531,441 triple products;
+substitution agrees with the independent assembler on
+19,032/19,032 component values; the ⟨2,2,2⟩ witnessed
+shape passes the full planted package; the ⟨3,3,3⟩
+planted check satisfies all 1,596,826 clauses; a
+planted free solve and a true-instance smoke both
+returned no conclusion at 600 s (recorded as
+solver-strength data). Full record in
+`data/sharing-encoder.md`; source in
+`code/p1cnf_share.py` and `code/gf9_share.py`.
+
+**Scope.** A method and its measured sizes on two
+named systems. The GF(9) instance is open; nothing
+here is a verdict on it, on F3 in general, or on ℚ.
+
+**Would overclaim:** any priority wording ("first",
+"novel encoder"); "the GF(9) instance is nearly
+decided" (its free solves are no-conclusion); quoting
+the p53 CNF size without the presentation it depends
+on (Item 39).
+
+## Item 41 — the translation-C3×C3 family over F3 is decided: 68/68 UNSAT
+
+**Claim.** ""The translation-C3×C3 family over F3 is decided: no rank-22 scheme exists in this ansatz. The ansatz (the census's type P1, Item 31, in the Wave 84 parametrisation of our record) splits into 68 orbit partitions. 65 were decided UNSAT by the standard CNF encoder; the remaining three — partitions 53, 54, 55, the largest-monomial tail, which had resisted monolithic caps of 1,800 s and 9,000 s, a multi-threaded run, and a cube campaign under the standard encoder — were decided by the sharing encoder (Item 40), each of them twice over in one session: monolithic UNSAT (4.7 s, 4.7 s, 4.3 s) and independently all 243 cubes UNSAT (729 of 729 cubes, 0 SAT, 0 undecided), with the session's verdicts artefact-recorded; fresh local re-runs of the three monolithic solves, in independent processes, also return UNSAT (25.9 s, 25.6 s, 38.7 s). The tally is 68/68 UNSAT, 0 SAT. 43 of the 68 are also excluded by the capacity table (Item 38), an independent proof-level route. Scope, stated exactly: this closes the translation-C3×C3 equivariant ansatz over F3 in this parametrisation. It says nothing about rank 22 over F3 in general — other ansätze and unstructured schemes are untouched — and nothing about ℚ, where rank 22 remains open.""
+
+**Evidence.** The attack session's artefact (742
+lines, 0 emit errors): gates all PASS (plant checks
+on all three partitions; planted solve SAT + MATCH;
+both decide controls reproduced; cube smoke UNSAT);
+rollups record each tail partition DECIDED UNSAT
+under the stated rule (monolithic UNSAT, or all 243
+cubes UNSAT — each satisfies both). Cube wall times:
+min 0.2 s, median 1.1 s, max 5.8 s. Local re-run
+records carry the identical CNF sizes (5,612/32,752;
+5,642/33,325 twice). Machine-readable records in
+`data/p1-tail-records.json`; full record in
+`data/p1-family-closure.md`.
+
+**Scope.** The translation-C3×C3 equivariant ansatz
+over F3 in the Wave 80/84 parametrisation
+(largest-character-box representatives). The named
+smaller-box residual is a different parametrisation
+and stays open.
+
+**Would overclaim:** "rank 22 over F3 is impossible"
+or any wording letting the ansatz closure read as a
+field-wide result; "symmetric schemes are excluded"
+(the S4 family's systems, Item 31, are decided
+separately in our record and are not this claim);
+dropping the smaller-box residual caveat.
+
+## Item 42 — proof-mining the p53 refutation: a 57-of-81-equation core; the obstruction is diffuse
+
+**Claim.** ""An anatomy of one machine refutation: how small is the reason partition 53 is impossible? We deletion-mined the sharing-encoder refutation of p53 (Item 41) at the granularity of its 81 pivot equations, using a provenance-instrumented copy of the encoder verified clause-for-clause identical to the original (5,612 variables / 32,752 clauses). 24 of the 81 equations can be removed (17 individually certified, 7 jointly); the remaining 57-equation core — 27,486 clauses, 84% of the full system — is still UNSAT, re-solved standalone in a fresh process and independently by a second solver. Minimality is certified only for the 6 equations whose individual removal was tested and returns SAT ({0, 9, 10, 18, 19, 20}); 9 in-core equations' removals were never decided (timeouts are recorded as no conclusion, never as minimality evidence) and 42 were never individually tested, so 57 is an upper bound on the true minimal core, not the minimum. At this granularity the obstruction is diffuse: it does not localise to any small set of equations, and it shows no resemblance to the capacity obstructions of Item 38. A pattern observed in the decided cases is recorded in our data file as an explicitly labelled conjecture, not as a result.""
+
+**Evidence.** Deletion in four phases (caps 300 s /
+600 s / 1,500 s; timeouts = no conclusion throughout):
+13 + 3 + 1 individual removals across phases 1, 3, 4
+and 7 joint removals from the phase-2 solver core of
+61; heredity check PASS (phase-1 essentials ⊆ core).
+Standalone re-solve of the 57-set: UNSAT in a fresh
+worker; the same set independently UNSAT under
+CaDiCaL. Sanity gates: full system UNSAT fresh; three
+planted subsystems SAT; the 6 essentials alone SAT.
+Full record, the status grid, and the core file in
+`data/proof-mining-p53.md` and `data/core_p53.json`.
+
+**Scope.** One partition's refutation, at equation
+granularity, under the sharing encoder. Partitions
+54 and 55 were not mined. No DRAT proof was produced
+(the solver exposes no proof-logging interface) and
+no proof-size number is claimed.
+
+**Would overclaim:** "the minimal core has 57
+equations" (57 is a deletion-path upper bound;
+minimality is certified for 6 equations only);
+presenting the triangular pattern as a result (it is
+a labelled conjecture in the data file, with its
+untested rows named); "the obstruction is understood"
+(the finding is that it does not localise).
+
+## Item 43 — the Brent entry presentation has no repeated pairs; the F5 repair-sharing encoder
+
+**Claim.** ""Two results about the Brent system's entry presentation, and the encoder they produced. (i) A structural limit: in the entry presentation of a Brent system, every monomial (t, p, q, s) belongs to exactly one equation, and two monomials co-occur in at most one equation — so no signed pair of monomials ever repeats, for any rank, any field, and any repair shape. Measured on the mod-5 repair instance C1, the signed-pair multiplicity is exactly 1.0 (2,916 distinct monomials, 2,916 occurrences; all 4,374 signed pairs at frequency 1), and the Item 40 addition DAG extracts exactly 0 shared nodes: the sharing mechanism has nothing to eat in this presentation. The repetition lives one level down — the entry-pair products (U·V, U·W, V·W) recur at frequency exactly 9. (ii) An encoder built at that level, for repair-shaped instances over F5: frozen terms' monomials are folded into the right-hand-side residue, the mod-5 summation pin is sized to the actual number of free terms, and each entry-pair product is built once and shared. On C1 — a planted calibration instance (four free terms; a solution exists by construction) — it emits 351,622 variables / 1,204,363 clauses against the naive encoder's 1,955,503 / 6,672,268 for the same instance, a 5.5× reduction, honestly attributed: folding plus pin sizing contributes −79% of clauses, pair sharing a further −12.6%, the addition DAG 0%. All validation gates pass (field arithmetic against the original encoder on exhaustive small cases; the planted instance satisfies every clause and a flipped target fails; DAG evaluation identical to direct evaluation on 250 seeded assignments across all 729 equations; both toy-stage verdicts reproduced). A two-free-term planted variant was also decided by free search (SAT, 145.7 s, the completion found differing from the plant's own). No verdict on any ⟨3,3,3⟩ instance over F5 is claimed: the attack on the frozen-Laderman instances (LAD-18/4 and LAD-17/5 of our record) is in flight at the time of this release, and the questions those instances ask — whether a named residual has rank ≤ 4, resp. ≤ 5, over F5 — are open.""
+
+**Evidence.** Full-22 system measured identically in
+kind (16,038 distinct = 16,038 occurrences; 168,399
+pairs all at frequency 1; adders 15,309 → 15,309).
+Ablation on C1: folded + sized pin without pair
+sharing 403,462 vars / 1,378,027 clauses; pair sharing
+alone on full-22 gives −14.3% clauses. Pin validation:
+agreement with the mod-5 rule and with the original
+encoder's pin on all 1,765 cases, plus F ∈ {1, 2, 4, 5}.
+C1's own free search returned no conclusion (recorded
+as such). Full record in `data/f5-repair-sharing.md`;
+source in `code/f5_share.py`.
+
+**Scope.** (i) is a statement about a presentation,
+not about any field's rank. (ii) is an encoder and
+its sizes on a planted calibration instance. The LAD
+instances are undecided; a future UNSAT on either
+would scope to its frozen subset only.
+
+**Would overclaim:** "sharing encoders don't work on
+Brent systems" (the limit is on the *entry
+presentation*; Item 40 is the same idea paying on
+orbit presentations); "5.5× faster solving" (5.5× is
+the CNF size reduction, not a solve-time ratio);
+letting C1's planted SAT read as a statement about
+⟨3,3,3⟩ over F5; any LAD verdict.
+
+## Status updates (v1.5.0)
+
+- Item 31 records the translation (P1) system as "being
+  built". It has since been built and decided: Item 41.
+  Item 31's text stands as its dated record.
+- Item 22 records gg611's 2,400 derived free-4 repair
+  cases as "staged", the run "queued". The run has since
+  been made: 627 of the 2,400 cases are decided, all
+  UNSAT (the last instance partial at 3/16), and 1,773
+  are not yet attempted; the front is not closed.
+  Item 22's text stands as its dated record.
+- Item 13 records a solver run on the C13-only system
+  as "in flight and undecided at the time of this
+  release" — that release was v1.4.0; the phrase is
+  quoted there as its dated status, and nothing in
+  v1.5.0 changes it.
+
 ## Standing scope rules for everything above
 
 - Every UNSAT comes from an encoding validated by a control (the

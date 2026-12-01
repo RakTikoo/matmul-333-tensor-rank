@@ -1,0 +1,406 @@
+{
+ "partition": 53,
+ "engine": "cnf+sb+share(diff)",
+ "method": "phase1 clause-dropping deletion from 81 (16 tests, cap 300s, kill 360s); phase2 CryptoMinisat assumption core of the 68 remainder (1 solve, 61 eqs, 7 joint removals; assumption/dropping subsystems equisatisfiable \u2014 PROOFMINING.md); phase3 clause-dropping deletion over the 61 (cap 600s, kill 660s); phase4 targeted + chunk tests (CaDiCaL cap 1500s, kill 1560s). Minimality is certified exactly for the equations whose records say essential; every other core member is marked untested or never-tested in 'status'.",
+ "cap_per_removal_test": "see method / records",
+ "core_equations": [
+  0,
+  9,
+  10,
+  18,
+  19,
+  20,
+  24,
+  25,
+  26,
+  27,
+  29,
+  30,
+  32,
+  33,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  56,
+  57,
+  59,
+  60,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80
+ ],
+ "core_n_equations": 57,
+ "core_n_clauses": 27486,
+ "full_n_clauses": 32752,
+ "standalone": {
+  "verdict": "UNSAT",
+  "wall": 1035.12
+ },
+ "status": {
+  "0": "essential",
+  "1": "removed",
+  "2": "removed",
+  "3": "removed",
+  "4": "removed",
+  "5": "removed",
+  "6": "removed",
+  "7": "removed",
+  "8": "removed",
+  "9": "essential",
+  "10": "essential",
+  "11": "removed",
+  "12": "removed",
+  "13": "removed",
+  "14": "removed",
+  "15": "removed",
+  "16": "removed",
+  "17": "removed",
+  "18": "essential",
+  "19": "essential",
+  "20": "essential",
+  "21": "removed",
+  "22": "removed",
+  "23": "removed",
+  "24": "untested",
+  "25": "untested",
+  "26": "untested",
+  "27": "untested",
+  "28": "removed",
+  "29": "untested",
+  "30": "untested",
+  "31": "removed",
+  "32": "untested",
+  "33": "untested",
+  "34": "removed",
+  "35": "untested",
+  "36": "in-core/never-tested",
+  "37": "in-core/never-tested",
+  "38": "in-core/never-tested",
+  "39": "in-core/never-tested",
+  "40": "in-core/never-tested",
+  "41": "in-core/never-tested",
+  "42": "in-core/never-tested",
+  "43": "in-core/never-tested",
+  "44": "in-core/never-tested",
+  "45": "in-core/never-tested",
+  "46": "in-core/never-tested",
+  "47": "in-core/never-tested",
+  "48": "in-core/never-tested",
+  "49": "in-core/never-tested",
+  "50": "in-core/never-tested",
+  "51": "in-core/never-tested",
+  "52": "in-core/never-tested",
+  "53": "in-core/never-tested",
+  "54": "in-core/never-tested",
+  "55": "removed",
+  "56": "in-core/never-tested",
+  "57": "in-core/never-tested",
+  "58": "removed",
+  "59": "in-core/never-tested",
+  "60": "in-core/never-tested",
+  "61": "removed",
+  "62": "in-core/never-tested",
+  "63": "in-core/never-tested",
+  "64": "in-core/never-tested",
+  "65": "in-core/never-tested",
+  "66": "in-core/never-tested",
+  "67": "in-core/never-tested",
+  "68": "in-core/never-tested",
+  "69": "in-core/never-tested",
+  "70": "in-core/never-tested",
+  "71": "in-core/never-tested",
+  "72": "in-core/never-tested",
+  "73": "in-core/never-tested",
+  "74": "in-core/never-tested",
+  "75": "in-core/never-tested",
+  "76": "in-core/never-tested",
+  "77": "in-core/never-tested",
+  "78": "in-core/never-tested",
+  "79": "in-core/never-tested",
+  "80": "in-core/never-tested"
+ },
+ "records": {
+  "0": {
+   "result": "essential",
+   "wall": 2.72,
+   "sub_clauses": 32586,
+   "via": "phase1-dropping"
+  },
+  "1": {
+   "result": "removed",
+   "wall": 44.19,
+   "sub_clauses": 32586,
+   "via": "phase1-dropping"
+  },
+  "2": {
+   "result": "removed",
+   "wall": 34.69,
+   "sub_clauses": 32420,
+   "via": "phase1-dropping"
+  },
+  "3": {
+   "result": "removed",
+   "wall": 27.8,
+   "sub_clauses": 32382,
+   "via": "phase1-dropping"
+  },
+  "4": {
+   "result": "removed",
+   "wall": 28.38,
+   "sub_clauses": 32240,
+   "via": "phase1-dropping"
+  },
+  "5": {
+   "result": "removed",
+   "wall": 21.22,
+   "sub_clauses": 32098,
+   "via": "phase1-dropping"
+  },
+  "6": {
+   "result": "removed",
+   "wall": 16.38,
+   "sub_clauses": 32060,
+   "via": "phase1-dropping"
+  },
+  "7": {
+   "result": "removed",
+   "wall": 54.78,
+   "sub_clauses": 31650,
+   "via": "phase1-dropping"
+  },
+  "8": {
+   "result": "removed",
+   "wall": 26.48,
+   "sub_clauses": 31240,
+   "via": "phase1-dropping"
+  },
+  "9": {
+   "result": "essential",
+   "wall": 5.58,
+   "sub_clauses": 31074,
+   "via": "phase1-dropping"
+  },
+  "10": {
+   "result": "essential",
+   "wall": 0.12,
+   "sub_clauses": 31074,
+   "via": "phase1-dropping"
+  },
+  "11": {
+   "result": "removed",
+   "wall": 47.12,
+   "sub_clauses": 31074,
+   "via": "phase1-dropping"
+  },
+  "12": {
+   "result": "removed",
+   "wall": 92.62,
+   "sub_clauses": 31036,
+   "via": "phase1-dropping"
+  },
+  "13": {
+   "result": "removed",
+   "wall": 108.3,
+   "sub_clauses": 30998,
+   "via": "phase1-dropping"
+  },
+  "14": {
+   "result": "removed",
+   "wall": 163.28,
+   "sub_clauses": 30856,
+   "via": "phase1-dropping"
+  },
+  "15": {
+   "result": "removed",
+   "wall": 342.22,
+   "sub_clauses": 30818,
+   "via": "phase1-dropping"
+  },
+  "17": {
+   "result": "removed",
+   "wall": 1695.42,
+   "via": "api-core (joint: the 61-subsystem of that solve is UNSAT)"
+  },
+  "28": {
+   "result": "removed",
+   "wall": 1695.42,
+   "via": "api-core (joint: the 61-subsystem of that solve is UNSAT)"
+  },
+  "31": {
+   "result": "removed",
+   "wall": 1695.42,
+   "via": "api-core (joint: the 61-subsystem of that solve is UNSAT)"
+  },
+  "34": {
+   "result": "removed",
+   "wall": 1695.42,
+   "via": "api-core (joint: the 61-subsystem of that solve is UNSAT)"
+  },
+  "55": {
+   "result": "removed",
+   "wall": 1695.42,
+   "via": "api-core (joint: the 61-subsystem of that solve is UNSAT)"
+  },
+  "58": {
+   "result": "removed",
+   "wall": 1695.42,
+   "via": "api-core (joint: the 61-subsystem of that solve is UNSAT)"
+  },
+  "61": {
+   "result": "removed",
+   "wall": 1695.42,
+   "via": "api-core (joint: the 61-subsystem of that solve is UNSAT)"
+  },
+  "16": {
+   "result": "removed",
+   "wall": 332.11,
+   "sub_clauses": 27600,
+   "via": "phase3-dropping"
+  },
+  "18": {
+   "result": "essential",
+   "wall": 5.78,
+   "sub_clauses": 27434,
+   "via": "phase3-dropping"
+  },
+  "19": {
+   "result": "essential",
+   "wall": 1.49,
+   "sub_clauses": 27434,
+   "via": "phase3-dropping"
+  },
+  "20": {
+   "result": "essential",
+   "wall": 1.98,
+   "sub_clauses": 27434,
+   "via": "phase3-dropping"
+  },
+  "21": {
+   "result": "removed",
+   "wall": 1448.81,
+   "cpu_s": 300.4,
+   "cap": 1500,
+   "via": "cadical-retry"
+  },
+  "22": {
+   "result": "removed",
+   "wall": 408.28,
+   "sub_clauses": 27562,
+   "via": "phase3-dropping"
+  },
+  "23": {
+   "result": "removed",
+   "wall": 458.99,
+   "sub_clauses": 27524,
+   "via": "phase3-dropping"
+  },
+  "24": {
+   "result": "untested",
+   "wall": 660.17,
+   "sub_clauses": 27486,
+   "via": "phase3-dropping"
+  },
+  "25": {
+   "result": "untested",
+   "wall": 660.19,
+   "sub_clauses": 27486,
+   "via": "phase3-dropping"
+  },
+  "26": {
+   "result": "untested",
+   "wall": 660.12,
+   "sub_clauses": 27486,
+   "via": "phase3-dropping"
+  },
+  "27": {
+   "result": "untested",
+   "wall": 1560.11,
+   "via": "targeted-cadical cap1500"
+  },
+  "29": {
+   "result": "untested",
+   "wall": 1560.13,
+   "via": "targeted-cadical cap1500"
+  },
+  "30": {
+   "result": "untested",
+   "wall": 1560.28,
+   "via": "targeted-cadical cap1500"
+  },
+  "32": {
+   "result": "untested",
+   "wall": 660.19,
+   "sub_clauses": 27448,
+   "via": "phase3-dropping"
+  },
+  "33": {
+   "result": "untested",
+   "wall": 660.12,
+   "sub_clauses": 27448,
+   "via": "phase3-dropping"
+  },
+  "35": {
+   "result": "untested",
+   "wall": 660.27,
+   "sub_clauses": 27448,
+   "via": "phase3-dropping"
+  }
+ },
+ "sanity": {
+  "full": {
+   "verdict": "UNSAT",
+   "wall": 36.33
+  },
+  "plant_sub0": {
+   "verdict": "SAT",
+   "wall": 2.92,
+   "n_eq": 20,
+   "n_clauses": 21424
+  },
+  "plant_sub1": {
+   "verdict": "SAT",
+   "wall": 3.2,
+   "n_eq": 20,
+   "n_clauses": 20274
+  },
+  "plant_sub2": {
+   "verdict": "SAT",
+   "wall": 1.3,
+   "n_eq": 20,
+   "n_clauses": 21916
+  }
+ }
+}

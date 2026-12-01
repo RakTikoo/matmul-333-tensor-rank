@@ -40,6 +40,26 @@ evaluator benchmark (findings 17–36 below). It also records a
 literature development due to others: over F2 the rank is now
 determined to be exactly 23 (see "What this is not"), so the
 open fields for rank 22 are ℚ and F3.
+Version 1.5.0 adds three decided fronts over ℚ — a free-5
+repair instance closed over 63,915 exact cases, the halves
+bridge (the first fully decided exclusion in this campaign
+whose coefficients are not restricted to integers), and the
+completed sign-desert test at Laderman scope — a certified
+capacity table over F3 whose every exact value is left open,
+a presentation analysis showing what re-basing an
+equivariant system can and cannot buy, a sharing encoder
+whose cost tracks distinct monomials, and the decision it
+produced: the translation-C3×C3 equivariant family over F3
+is closed, 68 of 68 partitions UNSAT. It also adds an
+anatomy of one of those refutations (the obstruction is
+diffuse: a 57-of-81-equation core), and a structural limit
+on the sharing idea — in the Brent entry presentation no
+signed monomial pair ever repeats — together with the
+repair-shaped encoder that limit produced over F5
+(findings 37–45 below). Two solver attacks are in flight
+at the time of this release and claim no verdicts: the
+cyclic GF(9) instance (finding 42) and the frozen-Laderman
+instances over F5 (finding 45).
 
 ## Headline result: exact Jacobian kernel dimensions at the two schemes
 
@@ -456,6 +476,116 @@ ranks). Their agreement is the result's evidence.
     recount audits over ~65 billion steps. All exact
     verification remained on CPU throughout. Full record in
     `data/gpu-benchmark.md`.
+37. **The S3 free-5 instance over ℚ is decided**: the
+    22-term wrong=1 state from Laderman's scheme with
+    term 2 dropped, with terms {2, 3, 4, 8, 9} freed over
+    coefficients {−3, …, 3}, splits into 780 orbit
+    representatives covering 63,915 exact cases — all
+    UNSAT, decided by the control-validated CNF encoder
+    (the tally is log-derived with its complete batch
+    enumeration, corroborated by the bundle's artefacts;
+    the provenance is stated in the record). No rank-22
+    completion of this seed, free set, and coefficient
+    set exists over ℚ. Full record in
+    `data/s3-free5-closure.md`.
+38. **The halves bridge is closed over ℚ**: the same
+    seed with terms {2, 3, 4, 9} freed over
+    {0, ±1, ±1/2} — all 213 covering cases decided UNSAT
+    (the final 150 artefact-recorded line by line).
+    Within this campaign this is the first fully decided
+    exclusion over ℚ whose coefficient set is not
+    restricted to integers; thirds and deeper
+    denominators at this seed remain open. Full record
+    in `data/halves-bridge-closure.md`.
+39. **The sign-desert test is complete at Laderman
+    scope**: forcing one of Laderman's five positive
+    unit terms negative and repairing over ℚ fails at
+    every tested scope — 15/15 instances at
+    {0, ±1}, 7/7 at {0, ±1, ±2}, and 64,045/64,045
+    cases at the widest instance (free {3, 4, 5, 6, 7},
+    coefficients {−3, …, 3}). No rank-23 scheme over ℚ
+    in these instances contains a negative unit term;
+    the atypical region is explicitly not covered. Full
+    record in `data/sign-desert-t1.md`.
+40. **A capacity table over F3, all bounds one-sided**:
+    for every point (9,841; 3 orbits) and every line
+    (8,069,620; 14 orbits) of the first-factor space,
+    the certified capacity at rank 22 is ≤ 7 terms; no
+    capacity is exact (every value open in [0, 7]), and
+    the bounds rest on Wang's R_F3(⟨2,3,3⟩) = 15 as a
+    labelled literature leaf. As a test it excludes 43
+    of the 68 P1 partitions — all already CNF-decided,
+    so it is independent proof-level confirmation, not
+    new territory — and 0 of 76 S4 partitions. Full
+    record in `data/f3-capacity-table.md`, raw table in
+    `data/capacity_data.json`.
+41. **Presentations: what re-basing can and cannot
+    buy**: the distinct-monomial set of a P1 system is
+    fixed by its species and box bases — invariant over
+    equation bases and transversals, saturated by the
+    standard presentation — while difference
+    (nilpotent-adapted) bases cut the distinct count by
+    54% on the tail partitions (1,494 → 684) through
+    the characteristic-3 norm collapse, equivalence
+    validated three ways. The catch: occurrences rise
+    2.16×, so under the standard occurrence-priced
+    builder the smaller presentation encodes 36%
+    larger. Full record in `data/presentations.md`.
+42. **A sharing encoder whose cost tracks distinct
+    monomials**: all equations of an equivariant system
+    are summed through one shared addition DAG (greedy
+    common-subexpression extraction; negation free).
+    On partition 53 it emits 5,612 variables / 32,752
+    clauses against the standard encoder's 9,878 /
+    60,526, after full equivalence, plant, and
+    decide-control gates. The same construction encodes
+    the cyclic GF(9) instance at 273,084 / 1,596,826
+    (against 748,260 / 4,604,458 naive) — that instance
+    remains open, its attack in flight, no verdict
+    claimed. Full record in `data/sharing-encoder.md`.
+43. **The translation-C3×C3 family over F3 is
+    decided**: all 68 orbit partitions of the census's
+    type-P1 ansatz (finding 33) are UNSAT — 65 by the
+    standard encoder, and the tail (53, 54, 55), which
+    had resisted 9,000-second caps and a cube campaign,
+    by the sharing encoder, each twice over (monolithic
+    UNSAT in seconds, and all 243 cubes UNSAT; 729/729,
+    with fresh local re-runs agreeing). No rank-22
+    scheme over F3 exists in this ansatz; rank 22 over
+    F3 in general and over ℚ remains open. Full record
+    in `data/p1-family-closure.md`, machine-readable
+    tail records in `data/p1-tail-records.json`.
+44. **Proof-mining the p53 refutation: the obstruction
+    is diffuse**: deletion-mining the tail refutation
+    at equation granularity removes 24 of 81 equations;
+    the remaining 57-equation core (27,486 of 32,752
+    clauses) is still UNSAT, standalone-verified, with
+    minimality certified only for its 6 essential
+    equations — 57 is an upper bound on the minimal
+    core, and the obstruction localises to no small set
+    of equations, subspace, or species. A pattern in
+    the decided cases is recorded in the data file as
+    an explicitly labelled conjecture, not a result.
+    Full record in `data/proof-mining-p53.md`, core in
+    `data/core_p53.json`.
+45. **A structural limit on sharing, and the F5
+    encoder it produced**: in the Brent entry
+    presentation every monomial belongs to exactly one
+    equation, so no signed pair ever repeats — for any
+    rank, field, or repair shape — and the finding-42
+    DAG extracts exactly 0 nodes there (measured
+    multiplicity exactly 1.0). The repetition lives one
+    level down, in entry-pair products at frequency
+    exactly 9; the repair-sharing encoder built at that
+    level (frozen-term folding, free-count-sized mod-5
+    pin, shared entry-pair products) encodes the
+    planted calibration instance C1 at 351,622
+    variables / 1,204,363 clauses against the naive
+    1,955,503 / 6,672,268 (5.5×; folding + pin −79%,
+    pair sharing −12.6%, DAG 0%), all gates passed. The
+    frozen-Laderman F5 instances are in flight; no F5
+    verdict is claimed. Full record in
+    `data/f5-repair-sharing.md`.
 
 ## Verify it yourself
 
@@ -494,6 +624,12 @@ locally held copy of the distribution archive).
 `code/checkp.py` is the exact mod-p judge (pure integer
 arithmetic reduced mod p) behind the finite-field artefacts —
 the wrong=5 state of finding 32 — packaged as run.
+`code/p1cnf_share.py`, `code/gf9_share.py` and
+`code/f5_share.py` are the v1.5.0 encoders (findings 42
+and 45), archived as run for provenance and method
+reference; they build on campaign-internal modules that
+are not packaged, so they are not standalone entry
+points.
 
 `verify.py` uses exact rational arithmetic (`fractions.Fraction`);
 floats are rejected. All three scheme files are **literature
@@ -530,8 +666,8 @@ results.
   scope and the wording that would overclaim it.
 - `code/` — the exact verifier, the mod-p judge (`checkp.py`), the
   case-split drivers, both kernel computations, the independent
-  rigor check, and the Wave-28, Wave-32 and Wave-47 second-path
-  checkers.
+  rigor check, the Wave-28, Wave-32 and Wave-47 second-path
+  checkers, and the v1.5.0 sharing and repair-sharing encoders.
 - `certificates/` — the three literature schemes, the exact kernel
   bases, and the rigor run log.
 - `data/` — the novelty audits, the flip-component census, the
@@ -547,7 +683,13 @@ results.
   one-signedness censuses, the symmetric ansätze, the lensC
   pipeline, the border line, the wrong=5 case study with its
   state file, the symmetry census, the substitution machine,
-  the near-partition pattern, and the GPU benchmark).
+  the near-partition pattern, and the GPU benchmark), and the
+  v1.5.0 records (the S3 free-5 closure, the halves-bridge
+  closure, the sign-desert test, the F3 capacity table with
+  its raw data, the presentation analysis, the sharing
+  encoder, the P1 family closure with its tail records, the
+  proof-mining anatomy with its core file, and the F5
+  repair-sharing record).
 
 ## License
 
